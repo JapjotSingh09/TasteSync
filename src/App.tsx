@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import type { ReactNode } from 'react';
 import { LoaderCircle } from 'lucide-react';
 import { BackgroundGlow } from './components/BackgroundGlow';
+import { ClickEffects } from './components/ClickEffects';
 import { Logo } from './components/Logo';
 import { Notice } from './components/Notice';
 import { QUESTIONS } from './data/questions';
@@ -25,6 +26,7 @@ import { CloudWaitingPage } from './pages/CloudWaitingPage';
 import { calculateMatch, validateRatings } from './utils/calculateMatch';
 import { clearCloudDraft, loadCloudDraft, saveCloudDraft } from './utils/cloudStorage';
 import { clearSession, initialSession, loadSession, saveSession } from './utils/storage';
+import { useInteractive3D } from './utils/useInteractive3D';
 import type {
   CloudSessionState,
   DecisionCategoryId,
@@ -87,6 +89,7 @@ function cloudScreenFor(state: CloudSessionState): SessionState['screen'] {
 }
 
 export default function App() {
+  useInteractive3D();
   const [useLocalView, setUseLocalView] = useState(false);
   const mode: PersistenceMode = isCloudMode && !useLocalView ? 'cloud' : 'local';
   const modeLabel = mode === 'cloud' ? 'Cloud mode · Supabase' : 'Local demo';
@@ -653,6 +656,7 @@ export default function App() {
 
   return (
     <div className="page-fade" key={session.screen}>
+      <ClickEffects />
       {mode === 'cloud' && cloud.error && (
         <div className="app-notice"><Notice kind="error">{cloud.error}</Notice></div>
       )}
