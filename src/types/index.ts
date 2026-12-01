@@ -14,7 +14,62 @@ export type Screen =
   | 'calculating'
   | 'dashboard'
   | 'report'
-  | 'settings';
+  | 'settings'
+  | 'decide';
+
+export type DecisionCategoryId =
+  | 'food'
+  | 'movies'
+  | 'travel'
+  | 'games'
+  | 'shopping'
+  | 'activities'
+  | 'music'
+  | 'custom';
+
+export interface DecisionOption {
+  id: string;
+  name: string;
+  description: string;
+  category: DecisionCategoryId;
+  image: string;
+  isCustom?: boolean;
+}
+
+export interface DecisionCategory {
+  id: DecisionCategoryId;
+  label: string;
+  short: string;
+  tagline: string;
+  description: string;
+  color: string;
+  gradient: string;
+  accent: 'blue' | 'purple' | 'pink' | 'orange';
+}
+
+export interface DecisionParticipant {
+  id: string;
+  name: string;
+  selectedIds: string[];
+}
+
+export type DecisionMatchCase = 'partial' | 'no-match' | 'identical';
+
+export interface DecisionComparisonResult {
+  matchCase: DecisionMatchCase;
+  commonOptions: DecisionOption[];
+  eligibleOptions: DecisionOption[];
+  participantPicks: { participant: DecisionParticipant; options: DecisionOption[] }[];
+  autoSelectedOption: DecisionOption | null;
+}
+
+export type DecisionStep =
+  | 'category'
+  | 'participants'
+  | 'select'
+  | 'handoff'
+  | 'compare'
+  | 'result';
 
 export type PersistenceMode = 'local' | 'cloud';
 

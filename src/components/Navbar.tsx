@@ -12,6 +12,7 @@ export function Navbar({ onStart }: NavbarProps) {
       <nav className="landing-nav__links" aria-label="Landing navigation">
         <a href="#how-it-works">How It Works</a>
         <a href="#features">Features</a>
+        <a href="#decide-together">Decide Together</a>
         <button className="btn btn--primary btn--sm" onClick={onStart}>
           Start Comparison <ArrowRight size={16} />
         </button>

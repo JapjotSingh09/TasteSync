@@ -1,13 +1,14 @@
-import { ArrowRight, Compass, Play, Sparkles } from 'lucide-react';
+import { ArrowRight, Compass, Disc3, Play, Sparkles } from 'lucide-react';
 
 interface HeroProps {
   onStart: () => void;
   onExplore: () => void;
+  onStartDecision?: () => void;
   onJoin?: () => void;
   cloud?: boolean;
 }
 
-export function Hero({ onStart, onExplore, onJoin, cloud = false }: HeroProps) {
+export function Hero({ onStart, onExplore, onStartDecision, onJoin, cloud = false }: HeroProps) {
   return (
     <section className="hero">
       <div className="hero__copy">
@@ -23,6 +24,11 @@ export function Hero({ onStart, onExplore, onJoin, cloud = false }: HeroProps) {
           <button className="btn btn--primary btn--lg" onClick={onStart}>
             Start Your Comparison <ArrowRight size={19} />
           </button>
+          {onStartDecision && (
+            <button className="btn btn--ghost btn--lg" onClick={onStartDecision}>
+              <Disc3 size={18} /> Decide Together
+            </button>
+          )}
           <button className="btn btn--ghost btn--lg" onClick={onExplore}>
             <Play size={17} /> Explore Features
           </button>

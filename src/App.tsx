@@ -13,6 +13,7 @@ import {
 } from './services/comparisonService';
 import { ratingService } from './services/ratingService';
 import { DashboardPage } from './pages/DashboardPage';
+import { DecidePage } from './pages/DecidePage';
 import { LandingPage } from './pages/LandingPage';
 import { RatingPage } from './pages/RatingPage';
 import { ReportPage } from './pages/ReportPage';
@@ -26,6 +27,7 @@ import { clearCloudDraft, loadCloudDraft, saveCloudDraft } from './utils/cloudSt
 import { clearSession, initialSession, loadSession, saveSession } from './utils/storage';
 import type {
   CloudSessionState,
+  DecisionCategoryId,
   MatchResult,
   NavKey,
   PersistenceMode,
@@ -117,6 +119,7 @@ export default function App() {
   });
   const [booting, setBooting] = useState(isCloudMode && Boolean(loadCloudDraft()));
   const [inviteMode, setInviteMode] = useState<'host' | 'join'>('host');
+  const [decideCategory, setDecideCategory] = useState<DecisionCategoryId | null>(null);
 
   // Local mode keeps the original LocalStorage behaviour. Cloud mode never
   // touches the local demo key, so existing demo data is never discarded.
@@ -286,6 +289,10 @@ export default function App() {
   const handleStart = () => {
     setInviteMode('host');
     patch({ screen: 'setup' });
+  };
+  const handleStartDecision = (category?: DecisionCategoryId) => {
+    setDecideCategory(category ?? null);
+    patch({ screen: 'decide' });
   };
   const handleJoinEntry = () => {
     setInviteMode('join');
@@ -481,7 +488,22 @@ export default function App() {
   let page: ReactNode;
   switch (session.screen) {
     case 'landing':
-      page = <LandingPage onStart={handleStart} onJoin={mode === 'cloud' ? handleJoinEntry : undefined} />;
+      page = (
+        <LandingPage
+          onStart={handleStart}
+          onStartDecision={handleStartDecision}
+          onJoin={mode === 'cloud' ? handleJoinEntry : undefined}
+        />
+      );
+      break;
+    case 'decide':
+      page = (
+        <DecidePage
+          key={decideCategory ?? 'all'}
+          initialCategory={decideCategory}
+          onBackHome={handleBackToLanding}
+        />
+      );
       break;
     case 'setup':
       page = (
@@ -533,7 +555,13 @@ export default function App() {
           onNext={handleNext}
           onCategoryJump={handleCategoryJump}
         />
-      ) : <LandingPage onStart={handleStart} onJoin={mode === 'cloud' ? handleJoinEntry : undefined} />;
+      ) : (
+        <LandingPage
+          onStart={handleStart}
+          onStartDecision={handleStartDecision}
+          onJoin={mode === 'cloud' ? handleJoinEntry : undefined}
+        />
+      );
       break;
     case 'transition':
       page = (
@@ -567,7 +595,13 @@ export default function App() {
           onViewReport={() => handleNavigate('report')}
           modeLabel={modeLabel}
         />
-      ) : <LandingPage onStart={handleStart} onJoin={mode === 'cloud' ? handleJoinEntry : undefined} />;
+      ) : (
+        <LandingPage
+          onStart={handleStart}
+          onStartDecision={handleStartDecision}
+          onJoin={mode === 'cloud' ? handleJoinEntry : undefined}
+        />
+      );
       break;
     case 'report':
       page = session.results ? (
@@ -580,7 +614,13 @@ export default function App() {
           onReset={handleReset}
           modeLabel={modeLabel}
         />
-      ) : <LandingPage onStart={handleStart} onJoin={mode === 'cloud' ? handleJoinEntry : undefined} />;
+      ) : (
+        <LandingPage
+          onStart={handleStart}
+          onStartDecision={handleStartDecision}
+          onJoin={mode === 'cloud' ? handleJoinEntry : undefined}
+        />
+      );
       break;
     case 'settings':
       page = (
@@ -602,7 +642,13 @@ export default function App() {
       );
       break;
     default:
-      page = <LandingPage onStart={handleStart} onJoin={mode === 'cloud' ? handleJoinEntry : undefined} />;
+      page = (
+        <LandingPage
+          onStart={handleStart}
+          onStartDecision={handleStartDecision}
+          onJoin={mode === 'cloud' ? handleJoinEntry : undefined}
+        />
+      );
   }
 
   return (

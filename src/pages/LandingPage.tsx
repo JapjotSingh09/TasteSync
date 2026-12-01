@@ -1,6 +1,7 @@
 import {
   ArrowRight,
   Compass,
+  Disc3,
   HeartHandshake,
   Search,
   Sparkles,
@@ -10,9 +11,12 @@ import { BackgroundGlow } from '../components/BackgroundGlow';
 import { CategoryCard } from '../components/CategoryCard';
 import { Hero } from '../components/Hero';
 import { Navbar } from '../components/Navbar';
+import { DECISION_CATEGORIES, DECISION_CATEGORY_ICONS } from '../data/decisionCategories';
+import type { DecisionCategoryId } from '../types';
 
 interface LandingPageProps {
   onStart: () => void;
+  onStartDecision?: (category?: DecisionCategoryId) => void;
   onJoin?: () => void;
 }
 
@@ -46,7 +50,7 @@ const STEPS = [
   { number: '03', icon: Sparkles, title: 'Discover your compatibility', text: 'Unlock a full analytics dashboard with charts, insights and a detailed report.' },
 ];
 
-export function LandingPage({ onStart, onJoin }: LandingPageProps) {
+export function LandingPage({ onStart, onStartDecision, onJoin }: LandingPageProps) {
   const scrollTo = (id: string) => document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
 
   return (
@@ -57,6 +61,7 @@ export function LandingPage({ onStart, onJoin }: LandingPageProps) {
         <Hero
           onStart={onStart}
           onExplore={() => scrollTo('features')}
+          onStartDecision={onStartDecision ? () => onStartDecision() : undefined}
           onJoin={onJoin}
           cloud={Boolean(onJoin)}
         />
@@ -81,6 +86,32 @@ export function LandingPage({ onStart, onJoin }: LandingPageProps) {
             ))}
           </div>
         </section>
+
+        {onStartDecision && (
+          <section className="landing-section" id="decide-together">
+            <div className="section-heading">
+              <span className="eyebrow"><Disc3 size={14} /> Decide everything together</span>
+              <h2>Pick a category. Spin or match in seconds.</h2>
+              <p>
+                Can’t agree on dinner, movies, travel or weekend plans? Choose a category below — common
+                picks match instantly, and split votes launch the smart decision wheel.
+              </p>
+            </div>
+            <div className="decide-category-grid">
+              {DECISION_CATEGORIES.map((category) => (
+                <CategoryCard
+                  key={category.id}
+                  icon={DECISION_CATEGORY_ICONS[category.id]}
+                  title={category.label}
+                  description={category.description}
+                  accent={category.accent}
+                  meta={category.tagline}
+                  onClick={() => onStartDecision(category.id)}
+                />
+              ))}
+            </div>
+          </section>
+        )}
 
         <section className="landing-section" id="how-it-works">
           <div className="section-heading">
